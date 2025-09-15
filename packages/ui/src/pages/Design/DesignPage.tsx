@@ -21,7 +21,7 @@ export const DesignPage: FunctionComponent<{ fallback?: ReactNode; additionalToo
 
   // Modal state for API feedback
   const [modalMessage, setModalMessage] = useState<string | null>(null);
-  const [modalVariant, setModalVariant] = useState<AlertVariant>('success');
+  const [modalVariant, setModalVariant] = useState<AlertVariant>(AlertVariant.success);
   const [modalTitle, setModalTitle] = useState<string>('');
 
   // Modal state for confirmation before upload
@@ -52,12 +52,12 @@ export const DesignPage: FunctionComponent<{ fallback?: ReactNode; additionalToo
       });
       const text = await response.text();
       if (response.ok) {
-        showModal('Upload success', text, 'success');
+        showModal('Upload success', text, AlertVariant.success);
       } else {
-        showModal('Upload failed', text, 'danger');
+        showModal('Upload failed', text, AlertVariant.danger);
       }
     } catch (error) {
-      showModal('Upload error', `${error}`, 'danger');
+      showModal('Upload error', `${error}`, AlertVariant.danger);
     }
   };
 
@@ -79,12 +79,12 @@ export const DesignPage: FunctionComponent<{ fallback?: ReactNode; additionalToo
       });
       const data = await response.json();
       if (response.ok) {
-        showModal('Test success', JSON.stringify(data, null, 2), 'success');
+        showModal('Test success', JSON.stringify(data, null, 2), AlertVariant.success);
       } else {
-        showModal('Test failed', JSON.stringify(data, null, 2), 'danger');
+        showModal('Test failed', JSON.stringify(data, null, 2), AlertVariant.danger);
       }
     } catch (error) {
-      showModal('Test error', `${error}`, 'danger');
+      showModal('Test error', `${error}`, AlertVariant.danger);
     }
   };
 
@@ -100,12 +100,12 @@ export const DesignPage: FunctionComponent<{ fallback?: ReactNode; additionalToo
       });
       const data = await response.json();
       if (response.ok) {
-        showModal('Validation success', 'YAML is valid.', 'success');
+        showModal('Validation success', 'YAML is valid.', AlertVariant.success);
       } else {
-        showModal('Validation failed', JSON.stringify(data, null, 2), 'danger');
+        showModal('Validation failed', JSON.stringify(data, null, 2), AlertVariant.danger);
       }
     } catch (error) {
-      showModal('Validation error', `${error}`, 'danger');
+      showModal('Validation error', `${error}`, AlertVariant.danger);
     }
   };
 
@@ -131,8 +131,6 @@ export const DesignPage: FunctionComponent<{ fallback?: ReactNode; additionalToo
           isOpen={confirmOpen}
           onClose={() => setConfirmOpen(false)}
           aria-label="Confirm upload modal"
-          showClose={true}
-          hasNoBodyWrapper={false}
         >
           <div style={{ padding: '1rem 2rem', textAlign: 'center' }}>Are you sure you want to upload the route?</div>
           <div

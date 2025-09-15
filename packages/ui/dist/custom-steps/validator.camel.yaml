@@ -1,0 +1,28 @@
+- apiVersion: camel.apache.org/v1alpha1
+  kind: CamelEndpoint
+  metadata:
+    description: Validates message content using ruleId
+    labels:
+      camel.apache.org/kamelet.type: action
+      camel.apache.org/provider: middleware
+    name: validator
+  spec:
+    definition:
+      description: Custom validator step
+      properties:
+        failOnError:
+          default: true
+          title: Fail on Error
+          type: boolean
+        ruleId:
+          description: ID of the validation rule to use
+          title: Rule ID
+          type: string
+      required:
+        - ruleId
+      title: Validator
+      type: object
+    template:
+      uri: validator:{{ruleId}}?failOnError={{failOnError}}
+- beans:
+    - {}
